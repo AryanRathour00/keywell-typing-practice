@@ -79,7 +79,7 @@
       <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 14px;font-size:12px;color:#687267"><label>Error rule <select id="errormode" style="padding:7px;border:1px solid #d9dfd5;border-radius:8px"><option value="off">Practice · count errors</option><option value="three">Reset on 3 errors</option><option value="one">Master · reset on 1 error</option></select></label><label style="display:flex;gap:6px;align-items:center"><input id="ctrlrequired" type="checkbox"> Ctrl+Backspace required to correct any error</label></div>
       <div style="font-size:11px;color:#899386;margin:-7px 0 11px">With Ctrl+Backspace mode on, after a mistake you must use that shortcut next; another key resets the run. Errors stay counted in the meter after correction.</div>
       <div class="live-metrics"><span>Speed <b id="lwpm">0</b> WPM</span><span>Accuracy <b id="lacc">100%</b></span><span>Errors made <b id="lerr">0</b></span><span>Reset count <b id="lresets">0</b></span></div>
-      <div class="prompt" id="prompt"></div><input class="input" id="typebox" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Start typing…">
+      <div class="prompt" id="prompt"></div><textarea class="input" id="typebox" rows="2" style="height:72px;line-height:1.5;resize:vertical" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here; press Enter for line breaks…"></textarea>
       <div class="practice-foot"><span class="hint">Alt + ← / → changes lesson · Ctrl + Backspace deletes the previous word · Esc closes</span><button class="finish" id="finish">Finish practice</button></div>`;
     const input = byId('typebox');
     let target = lesson.text;
@@ -155,6 +155,10 @@
         if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); resetRun('Only Ctrl+Backspace can clear an error in this mode.'); return; }
         if (e.key.length === 1 || e.key === 'Enter') { e.preventDefault(); resetRun('Use Ctrl+Backspace immediately to clear the error.'); return; }
       }
+      if (e.key === 'Enter') { const pos = input.selectionStart, end = input.selectionEnd; if (target.charCodeAt(pos) === 10 && target.charCodeAt(pos + 1) === 10) { e.preventDefault(); const value = input.value; input.value = value.slice(0, pos) + String.fromCharCode(10, 10) + value.slice(end); input.setSelectionRange(pos + 2, pos + 2); priorValue = input.value; paint(); return; } }
+
+
+
       if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
         const pos = input.selectionStart;
         if (e.key !== target[pos]) {
