@@ -78,3 +78,5 @@
   style.textContent='.curriculum-stage{margin:12px 0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}.curriculum-stage>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:17px 18px;font-weight:700;color:var(--deep)}.curriculum-stage>summary::-webkit-details-marker{display:none}.curriculum-stage>summary:after{content:"＋";font-size:16px}.curriculum-stage[open]>summary:after{content:"−"}.curriculum-stage>summary small{font-weight:500;color:var(--muted);margin-left:12px}.curriculum-stage>.lesson-grid{padding:0 12px 14px;max-height:65vh;overflow:auto}.curriculum-stage:focus-within{outline:2px solid #9ac779}';
   document.head.append(style); window.render();
 })();
+
+render=window.render;
