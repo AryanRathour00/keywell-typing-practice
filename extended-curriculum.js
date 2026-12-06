@@ -58,7 +58,7 @@
   completed.clear(); data.done.forEach(title=>completed.add(title));
   const currentRender=window.render;
   window.render=function(){
-    currentRender();
+    currentRender(); const firstUnmastered = lessons.find(l => Number(l.id) <= 6 && (starData[l.title] || 0) < 5); const heroTag = document.querySelector('#hero .hero-tag'); if (firstUnmastered && heroTag && Number(heroTag.textContent.slice(0, 2)) > 6) { document.querySelector('#hero h2').textContent = firstUnmastered.title; document.querySelector('#hero p').textContent = 'Earn 5 stars on every lesson in stages 01–06 before stage 07 unlocks.'; heroTag.textContent = 'FOUNDATION MASTERY REVIEW'; const button = document.querySelector('#hero button'); button.textContent = 'Review lesson →'; button.onclick = () => window.startLesson(lessons.indexOf(firstUnmastered)); }
     const heading=document.querySelector('#learn .eyebrow');
     if(heading) heading.textContent=lessons.length+' LESSONS · '+stages.length+' STAGES';
     const note=document.querySelector('#home .metric:nth-child(4) small');
