@@ -102,7 +102,7 @@
       for (let j = 0; j < v.length; j++) v[j] === target[j] ? good++ : errors++;
       const acc = good + mistakeCount ? Math.round(good / (good + mistakeCount) * 100) : 0;
       const wpm = Math.round(good / 5 / (seconds / 60));
-      const stars = v.length >= target.length ? (acc >= 99 ? 5 : acc >= 98 ? 4 : acc >= 95 ? 3 : acc >= 90 ? 2 : acc >= 80 ? 1 : 0) : 0;
+      const goalWpm = Number(lesson.goalWpm) || 8; const stars = v.length < target.length ? 0 : acc >= 99 && wpm >= goalWpm ? 5 : acc >= 98 && wpm >= Math.ceil(goalWpm * .9) ? 4 : acc >= 95 && wpm >= Math.ceil(goalWpm * .75) ? 3 : acc >= 90 && wpm >= Math.ceil(goalWpm * .6) ? 2 : acc >= 80 && wpm >= 4 ? 1 : 0;
       const starTarget = requiredStars(index);
       const passed = !isDaily && stars >= starTarget;
       if (v.length) {
