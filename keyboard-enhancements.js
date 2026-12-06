@@ -75,7 +75,7 @@
     let errorMode = data.errorMode || 'off', ctrlRequired = !!data.ctrlRequired;
     modal.classList.add('show');
     box.innerHTML = `<div class="practice-head"><h2>${lesson.title}</h2><button class="close" id="close">×</button></div>
-      <div class="practice-desc">${lesson.id || 'DAILY MIXED PRACTICE'} · ${lesson.name || '730 passage library'} · type the full passage for a star rating</div>
+      <div class="practice-desc">${lesson.id || 'DAILY MIXED PRACTICE'} · ${lesson.name || '730 passage library'} · 5-star goal: ${Number(lesson.goalWpm) || 8} WPM at 99% accuracy</div>
       <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 14px;font-size:12px;color:#687267"><label>Error rule <select id="errormode" style="padding:7px;border:1px solid #d9dfd5;border-radius:8px"><option value="off">Practice · count errors</option><option value="three">Reset on 3 errors</option><option value="one">Master · reset on 1 error</option></select></label><label style="display:flex;gap:6px;align-items:center"><input id="ctrlrequired" type="checkbox"> Ctrl+Backspace required to correct any error</label></div>
       <div style="font-size:11px;color:#899386;margin:-7px 0 11px">With Ctrl+Backspace mode on, after a mistake you must use that shortcut next; another key resets the run. Errors stay counted in the meter after correction.</div>
       <div class="live-metrics"><span>Speed <b id="lwpm">0</b> WPM</span><span>Accuracy <b id="lacc">100%</b></span><span>Errors made <b id="lerr">0</b></span><span>Reset count <b id="lresets">0</b></span></div>
@@ -119,7 +119,7 @@
       const nextLockedByFoundation = passed && next && !nextAvailable && Number(next.id) > foundationStage;
       box.innerHTML = `<div class="result"><div class="eyebrow">${passed ? 'LESSON CLEARED' : 'PRACTICE RESULT'}</div>
         <div class="score">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</div><h2>${passed ? (nextAvailable ? 'Lesson cleared. Next lesson unlocked.' : nextLockedByFoundation ? 'Lesson cleared. Stage 07 stays locked.' : 'Lesson cleared.') : 'Keep practicing for the required stars.'}</h2>
-        <p>${starTarget} stars clear this lesson. ${nextLockedByFoundation ? 'Every lesson through stage 06 needs 5 stars before later stages unlock.' : !passed && !isDaily ? 'This lesson stays locked until you reach the required rating. Your next try will use different text.' : ''}</p>
+        <p>${starTarget} stars clear this lesson. Star ladder: 1 star = 80% accuracy + 4 WPM; 2 = 90% + 60% of goal; 3 = 95% + 75%; 4 = 98% + 90%; 5 = 99% + full goal (${goalWpm} WPM). ${nextLockedByFoundation ? 'Every lesson through stage 06 needs 5 stars before later stages unlock.' : !passed && !isDaily ? 'This lesson stays locked until you reach the required rating. Your next try will use different text.' : ''}</p>
         <div class="result-stats"><div><b>${wpm}</b><span>WPM</span></div><div><b>${acc}%</b><span>ACCURACY</span></div><div><b>${mistakeCount}</b><span>ERRORS MADE</span></div><div><b>${resetCount}</b><span>RESETS</span></div></div>
         <button class="finish" id="resultclose">${nextAvailable ? 'Continue to next lesson →' : 'Back to practice'}</button>
         ${!passed && !isDaily ? '<button class="textlink" id="retry" style="display:block;margin:12px auto 0">Retry with different text</button>' : ''}</div>`;
