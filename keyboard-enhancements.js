@@ -23,7 +23,7 @@
   // Rebuild cleared lessons from their saved star counts under the current rules.
   data.done = lessons.filter((lesson, index) => (savedStars[lesson.title] || 0) >= requiredStars(index)).map(lesson => lesson.title);
   completed.clear(); data.done.forEach(title => completed.add(title));
-  let selected = 0;
+let selected = 0; const progressCard = document.querySelector('.side-progress'); if (progressCard) { progressCard.style.cursor='pointer'; progressCard.setAttribute('role','link'); progressCard.tabIndex=0; const goToLessons=()=>document.querySelector('.nav[data-tab=learn]').click(); progressCard.addEventListener('click',goToLessons); progressCard.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();goToLessons();}}); }
 
   const wordAlternatives = {
     sun:['moon','star','rain'], map:['note','card','book'], red:['blue','green','gold'], cup:['mug','jar','pan'], box:['bag','case','bin'], joy:['fun','calm','hope'], key:['cap','tab','pin'],
@@ -119,16 +119,16 @@
       const nextLockedByFoundation = passed && next && !nextAvailable && Number(next.id) > foundationStage;
       box.innerHTML = `<div class="result"><div class="eyebrow">${passed ? 'LESSON CLEARED' : 'PRACTICE RESULT'}</div>
         <div class="score">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</div><h2>${passed ? (nextAvailable ? 'Lesson cleared. Next lesson unlocked.' : nextLockedByFoundation ? 'Lesson cleared. Stage 07 stays locked.' : 'Lesson cleared.') : 'Keep practicing for the required stars.'}</h2>
-        <p>${starTarget} stars clear this lesson. Star ladder: 1 star = 80% accuracy + 4 WPM; 2 = 90% + 60% of goal; 3 = 95% + 75%; 4 = 98% + 90%; 5 = 99% + full goal (${goalWpm} WPM). ${nextLockedByFoundation ? 'Every lesson through stage 06 needs 5 stars before later stages unlock.' : !passed && !isDaily ? 'This lesson stays locked until you reach the required rating. Your next try will use different text.' : ''}</p>
+        <p>${starTarget} stars clear this lesson. Star ladder: 1 star = 80% accuracy + 4 WPM; 2 = 90% + 60% of goal; 3 = 95% + 75%; 4 = 98% + 90%; 5 = 99% + full goal (${goalWpm} WPM). ${nextLockedByFoundation ? 'Every lesson through stage 06 needs 5 stars before later stages unlock.' : !passed && !isDaily ? 'This lesson stays locked until you reach the required rating.' : ''}</p>
         <div class="result-stats"><div><b>${wpm}</b><span>WPM</span></div><div><b>${acc}%</b><span>ACCURACY</span></div><div><b>${mistakeCount}</b><span>ERRORS MADE</span></div><div><b>${resetCount}</b><span>RESETS</span></div></div>
         <button class="finish" id="resultclose">${nextAvailable ? 'Continue to next lesson →' : 'Back to practice'}</button>
-        ${!passed && !isDaily ? '<button class="textlink" id="retry" style="display:block;margin:12px auto 0">Retry with different text</button>' : ''}</div>`;
+        ${!passed && !isDaily ? '<button class="textlink" id="retry" style="display:block;margin:12px auto 0">Retry this lesson</button>' : ''}</div>`;
       byId('resultclose').onclick = () => {
         modal.classList.remove('show'); render();
         if (nextAvailable) { selected = index + 1; setTimeout(() => window.startLesson(index + 1), 0); }
       };
       byId('resultclose').focus();
-      if (!passed && !isDaily) byId('retry').onclick = () => openPractice({...lesson, text:nextLessonText(lesson)}, index);
+      if (!passed && !isDaily) byId('retry').onclick = () => openPractice(lesson, index);
     };
     byId('close').onclick = () => modal.classList.remove('show');
     byId('finish').onclick = finish;
@@ -139,7 +139,7 @@
     input.addEventListener('input', () => { priorValue = input.value; paint(); });
     const resetRun = message => {
       resetCount++; byId('lresets').textContent = resetCount;
-      lesson = {...lesson, text:nextLessonText(lesson)}; target = lesson.text;
+      // Keep the current passage when an error rule resets the run.
       input.value = ''; priorValue = ''; correctionPending = false; uncorrectedErrors = 0; started = Date.now(); paint();
       toast(message);
     };
